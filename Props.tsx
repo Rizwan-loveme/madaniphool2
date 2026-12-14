@@ -328,7 +328,8 @@ export const OrnateCard: React.FC<{
   lines?: string[];
   appear?: number;
   arabic?: boolean;
-}> = ({x, y, w, h, title, lines = [], appear = 1, arabic = false}) => (
+  lineOpacity?: number[];
+}> = ({x, y, w, h, title, lines = [], appear = 1, arabic = false, lineOpacity = []}) => (
   <g transform={`translate(${x} ${y}) scale(${appear})`} opacity={appear}>
     <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={34} fill="#0A3A2C" stroke={C.gold} strokeWidth={8} />
     <rect x={-w / 2 + 18} y={-h / 2 + 18} width={w - 36} height={h - 36} rx={24} fill="none" stroke={C.gold} strokeWidth={3} strokeDasharray="4 10" />
@@ -348,6 +349,7 @@ export const OrnateCard: React.FC<{
     {lines.map((l, i) => (
       <text
         key={i}
+        opacity={Math.min(1, lineOpacity[i] ?? 1)}
         x={0}
         y={-h / 2 + (arabic ? 230 + i * 140 : 190 + i * 76)}
         textAnchor="middle"

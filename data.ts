@@ -6,6 +6,7 @@ export type Word = {
   word: string;
   start_ms: number;
   end_ms: number;
+  in_audio?: boolean; // false: not in voice.m4a (silent read-along hold)
 };
 
 export const WORDS: Word[] = (raw as {words: Word[]}).words;

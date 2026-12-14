@@ -61,9 +61,9 @@ export const SceneIntro: React.FC = () => {
 
 /* ---------- 2. Every delicious food ---------- */
 export const SceneFood: React.FC = () => {
-  const a = usePop(T(10));
-  const b = usePop(T(12));
-  const c = usePop(T(13));
+  const a = usePop(T(12));
+  const b = usePop(T(13));
+  const c = usePop(T(11));
   return (
     <g>
       <Garden />
@@ -174,7 +174,7 @@ export const SceneDrinks: React.FC = () => {
 /* ---------- 8. Not a drop more, not a drop less ---------- */
 export const SceneExact: React.FC = () => {
   const fill = useRamp(T(64), T(68));
-  const more = usePop(T(69));
+  const more = usePop(T(67));
   const less = usePop(T(74));
   return (
     <g>
@@ -192,7 +192,7 @@ export const SceneExact: React.FC = () => {
 export const SceneReturn: React.FC = () => {
   const drink = useRamp(T(78), T(80));
   const back = useRamp(T(83), T(87) + 0.3);
-  const done = usePop(T(84));
+  const done = usePop(T(82));
   return (
     <g>
       <Garden />
@@ -213,7 +213,7 @@ export const SceneSamples: React.FC = () => {
       <svg x={360} y={760} width={360} height={660} viewBox="120 750 360 660"><TwoDoors open={open} /></svg>
       <Pill x={540} y={330} text="জান্নাতের কিছু নমুনা" size={60} appear={usePop(T(90))} />
       <Pill x={540} y={480} text="কিছু নেয়ামতের কথা" size={60} appear={usePop(T(93))} bg={C.leaf} />
-      <Pill x={540} y={630} text="কিছু আলোচনা" size={60} appear={usePop(T(98))} />
+      <Pill x={540} y={630} text="কিছু আলোচনা" size={60} appear={usePop(T(99))} />
       <Petals count={18} color={C.gold} />
     </g>
   );
@@ -243,7 +243,7 @@ export const SceneInterest: React.FC = () => {
       <rect x={778} y={1422 - 784 * (0.2 + 0.8 * grow)} width={74} height={784 * (0.2 + 0.8 * grow)} rx={37} fill={C.gold} />
       <Pill x={815} y={1520} text="আগ্রহ" size={56} appear={usePop(T(129))} />
       <Pill x={540} y={350} text="মুমিন জান্নাতের আলোচনা শুনলে" size={50} appear={usePop(T(116))} />
-      <Pill x={540} y={490} text="বা অধ্যয়ন করলে" size={50} appear={usePop(T(122))} />
+      <Pill x={540} y={490} text="বা অধ্যয়ন করলে" size={50} appear={usePop(T(121))} />
     </g>
   );
 };
@@ -281,12 +281,15 @@ export const SceneUs: React.FC = () => {
 /* ---------- 15. Durood ---------- */
 export const SceneDurood: React.FC = () => {
   const card = usePop(T(158), 15);
+  // one Arabic line per phrase: words 158-160, 161-164, 165-167
+  const line2 = usePop(T(161), 15);
+  const line3 = usePop(T(165), 15);
   return (
     <g>
       <NightMosque />
       <Rays x={540} y={820} r={1100} op={0.12} />
       <Crescent x={540} y={360} r={110} />
-      <OrnateCard x={540} y={920} w={960} h={640} appear={card} title="দুরূদ শরীফ" arabic lines={['صَلُّوْا عَلَى الْحَبِيْب!', 'صَلَّى اللهُ تَعَالٰى عَلٰى مُحَمَّد', 'صَلَّى اللهُ تَعَالٰى عَلَيْهِ وَسَلَّم']} />
+      <OrnateCard x={540} y={920} w={960} h={640} appear={card} lineOpacity={[1, line2, line3]} title="দুরূদ শরীফ" arabic lines={['صَلُّوْا عَلَى الْحَبِيْب!', 'صَلَّى اللهُ تَعَالٰى عَلٰى مُحَمَّد', 'صَلَّى اللهُ تَعَالٰى عَلَيْهِ وَسَلَّم']} />
       <Petals count={26} />
     </g>
   );

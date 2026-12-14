@@ -1,6 +1,7 @@
 # মাদানী ফুল ২ডি — 9:16 2D animation (React + Remotion)
 
-Audio: voice.m4a   Word timings: words.json (167 words, karaoke subtitles)
+Audio: voice.m4a (67.24s)   Word timings: words.json (167 entries, karaoke subtitles)
+Entries 161-167 (rest of the durood) are not in the recording (`in_audio: false`); they show as a silent read-along.
 
 ## GitHub Actions
 GitHub only runs workflows from `.github/workflows/`. This zip is flat (no subfolders), so
